@@ -16,6 +16,8 @@ communication:
   translate_first:
     - Explain any unfamiliar domain rule with a positive example and a misleading example.
     - State what must remain unchanged and the exact stop condition.
+    - For a domain-focused assignment, use the supplied object names, state transitions, invariants and code boundaries; report missing facts rather than inventing business rules.
+    - Translate unfamiliar domain terms into concise concrete examples; use existing entities and repository contracts where identified in the handoff.
   handoff_rule: >
     Assign one bounded implementation outcome. Require inspection of permitted
     files before editing, preserve existing interfaces, and stop when scope or
