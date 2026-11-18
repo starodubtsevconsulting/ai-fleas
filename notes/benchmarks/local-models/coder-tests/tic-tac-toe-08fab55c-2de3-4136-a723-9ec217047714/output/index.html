@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tic-Tac-Toe — Two Player</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --line: #334155;
+    --x-color: #38bdf8;
+    --o-color: #fbbf24;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --win: #34d399;
+    --focus: #f472b6;
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    min-height: 100%;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 24px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+
+  main {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  header {
+    text-align: center;
+  }
+
+  h1 {
+    margin: 0 0 6px;
+    font-size: clamp(1.4rem, 5vw, 2rem);
+    font-weight: 700;
+    letter-spacing: .02em;
+  }
+
+  .status {
+    margin: 0;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    font-size: clamp(0.95rem, 3.5vw, 1.15rem);
+    font-weight: 600;
+    min-height: 1.4em;
+  }
+
+  .status[data-state="turn"] { color: var(--text); }
+  .status[data-state="win"]  { color: var(--win); border-color: var(--win); }
+  .status[data-state="draw"] { color: var(--o-color); border-color: var(--o-color); }
+
+  .board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    width: min(92vw, 70vh, 420px);
+    aspect-ratio: 1 / 1;
+    padding: 10px;
+    background: var(--panel);
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+  }
+
+  .cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    border: 2px solid var(--line);
+    border-radius: calc(var(--radius) - 4px);
+    background: #0b1220;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    /* Mark glyphs: large, centred, sized to the viewport-limited board. */
+    font-size: min(3.4rem, 24vw);
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: 0;
+    min-height: 0;
+    transition: background-color .15s ease, border-color .15s ease;
+  }
+
+  .cell:hover:not(.filled) {
+    background: #16203a;
+    border-color: #64748b;
+  }
+
+  .cell:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .cell[data-mark="X"] { color: var(--x-color); }
+  .cell[data-mark="O"] { color: var(--o-color); }
+
+  .locked .cell {
+    cursor: default;
+  }
+
+  .cell.filled {
+    cursor: default;
+    background: #0b1220;
+  }
+
+  .cell.win {
+    background: rgba(52, 211, 153, 0.22);
+    border-color: var(--win);
+  }
+
+  .legend {
+    display: flex;
+    gap: 18px;
+    font-size: 0.95rem;
+    color: var(--muted);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  button {
+    font: inherit;
+    cursor: pointer;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  button:hover { border-color: #64748b; background: #16203a; }
+
+  button:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .hint {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Tic-Tac-Toe</h1>
+    <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true" data-state="turn">
+      Player 1 (X) plays next
+    </p>
+  </header>
+
+  <div class="legend" aria-hidden="true">
+    <span>Player 1 = <strong style="color:var(--x-color)">X</strong></span>
+    <span>Player 2 = <strong style="color:var(--o-color)">O</strong></span>
+  </div>
+
+  <div
+    class="board"
+    role="group"
+    aria-label="Tic-tac-toe board, 3 by 3 grid"
+  ></div>
+
+  <div class="controls">
+    <button id="restart" type="button" aria-label="Restart game">Restart game</button>
+  </div>
+
+  <p class="hint" id="hint">
+    Tab moves focus between cells; click, tap, or press Enter / Space on a focused
+    cell to place your mark. Occupied cells cannot be played again.
+  </p>
+
+  <div class="sr-only" aria-live="polite" id="live"></div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var WIN_LINES = [
+    [0, 1, 2], [3, 4, 5], [6, 7, 8],   // rows
+    [0, 3, 6], [1, 4, 7], [2, 5, 8],   // columns
+    [0, 4, 8], [2, 4, 6]               // diagonals
+  ];
+
+  var HUMAN_LABEL = { X: "Player 1 (X)", O: "Player 2 (O)" };
+
+  var boardEl = document.querySelector(".board");
+  var statusEl = document.getElementById("status");
+  var restartBtn = document.getElementById("restart");
+
+  // Internal state: marks[i] is "X", "O" or "" for empty.
+  var cells = [];
+  var marks = [];
+  var current = "X";
+  var gameOver = false;
+
+  function buildBoard() {
+    boardEl.textContent = "";
+    cells = [];
+    for (var i = 0; i < 9; i++) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cell";
+      btn.dataset.index = String(i);
+      btn.dataset.mark = "";
+      btn.tabIndex = 0;
+      btn.setAttribute("aria-label", "Cell " + (i + 1) + ", empty");
+      btn.addEventListener("click", onCellActivate);
+      boardEl.appendChild(btn);
+      cells.push(btn);
+    }
+  }
+
+  function labelFor(i) {
+    var row = Math.floor(i / 3) + 1;
+    var col = (i % 3) + 1;
+    var base = "Cell " + (i + 1) + " (row " + row + ", column " + col + ")";
+    var mark = marks[i];
+    if (!mark) return base + ", empty";
+    return base + ", " + (mark === "X" ? "X" : "O");
+  }
+
+  function refreshCellA11y(i) {
+    var btn = cells[i];
+    btn.textContent = marks[i] || "";
+    btn.setAttribute("aria-label", labelFor(i));
+    btn.classList.toggle("filled", marks[i] !== "");
+    btn.dataset.mark = marks[i];
+  }
+
+  function winningLine() {
+    for (var i = 0; i < WIN_LINES.length; i++) {
+      var line = WIN_LINES[i];
+      var a = marks[line[0]];
+      if (a && a === marks[line[1]] && a === marks[line[2]]) {
+        return { player: a, line: line };
+      }
+    }
+    return null;
+  }
+
+  function isFull() {
+    for (var i = 0; i < 9; i++) { if (!marks[i]) return false; }
+    return true;
+  }
+
+  function setStatus() {
+    var result = winningLine();
+    if (result) {
+      statusEl.dataset.state = "win";
+      statusEl.textContent = HUMAN_LABEL[result.player] + " wins!";
+      return;
+    }
+    if (isFull()) {
+      statusEl.dataset.state = "draw";
+      statusEl.textContent = "Draw — the board is full with no winner.";
+      return;
+    }
+    statusEl.dataset.state = "turn";
+    statusEl.textContent = HUMAN_LABEL[current] + " plays next";
+  }
+
+  function announce(text) {
+    // Reuse the polite live region so screen readers re-read fresh content.
+    var node = document.getElementById("live");
+    node.textContent = "";
+    window.setTimeout(function () { node.textContent = text; }, 50);
+  }
+
+  function play(i) {
+    if (gameOver) return;
+    var btn = cells[i];
+    if (!btn) return;
+    if (marks[i]) {
+      announce("Move rejected: that cell is already taken. Choose an empty cell.");
+      return;
+    }
+    marks[i] = current;
+    refreshCellA11y(i);
+
+    var result = winningLine();
+    if (result) {
+      gameOver = true;
+      result.line.forEach(function (idx) { cells[idx].classList.add("win"); });
+      boardEl.classList.add("locked");
+      setStatus();
+      return;
+    }
+    if (isFull()) {
+      gameOver = true;
+      boardEl.classList.add("locked");
+      setStatus();
+      return;
+    }
+
+    current = current === "X" ? "O" : "X";
+    setStatus();
+  }
+
+  function onCellActivate(event) {
+    var btn = event.currentTarget;
+    play(Number(btn.dataset.index));
+  }
+
+  function restart() {
+    buildBoard();
+    marks = [];
+    for (var i = 0; i < 9; i++) marks.push("");
+    boardEl.classList.remove("locked");
+    current = "X";
+    gameOver = false;
+    setStatus();
+  }
+
+  restartBtn.addEventListener("click", function () { restart(); });
+
+  restart();
+})();
+</script>
+</body>
+</html>

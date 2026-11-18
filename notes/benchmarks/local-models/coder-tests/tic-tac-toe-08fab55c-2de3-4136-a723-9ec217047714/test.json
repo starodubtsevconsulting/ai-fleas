@@ -1,0 +1,21 @@
+{
+  "title": "Tic-tac-toe",
+  "repositoryUrl": "https://github.com/starodubtsevconsulting/ai-fleas",
+  "inputFolder": "notes/benchmarks/local-models/fixtures/hermes-financial-recognizer-coding/starter",
+  "outputFolder": "notes/benchmarks/local-models/coder-tests",
+  "resultDirectory": "notes/benchmarks/local-models/coder-tests/tic-tac-toe-08fab55c-2de3-4136-a723-9ec217047714",
+  "baseCommit": "67c6aa4f70f444e60830fd23de4a667cc1398dbc",
+  "model": "qwen3-8-flash-next-gsq-rco-iq1-m-21f1e203-bba88856",
+  "settings": {
+    "contextTokens": 65536,
+    "maxOutputTokens": 4096,
+    "thinking": "medium",
+    "temperature": 1,
+    "topP": 0.95,
+    "topK": 20,
+    "minP": 0
+  },
+  "runner": {
+    "timeoutSeconds": 600
+  }
+}

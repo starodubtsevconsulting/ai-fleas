@@ -1,0 +1,3 @@
+# Tic-tac-toe
+
+Create index.html containing a complete two-player tic-tac-toe game. Use one self-contained HTML file with inline CSS and JavaScript; do not use external assets, network requests, dependencies or build tools. Provide a responsive 3-by-3 board with accessible button cells, alternating X and O turns, all eight winning-line checks, a draw state and a restart control. Occupied cells cannot be played again, and further moves must stop after a win or draw. Clearly show the current player and final result. Inspect the finished HTML before reporting completion; do not claim independent tests were run.
