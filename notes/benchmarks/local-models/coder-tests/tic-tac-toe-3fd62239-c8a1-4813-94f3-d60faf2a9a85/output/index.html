@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tic-Tac-Toe — Two Player</title>
+<style>
+  :root {
+    --gap: 8px;
+    --bg: #f4f6f8;
+    --board-bg: #2d3748;
+    --cell-bg: #ffffff;
+    --x-color: #2563eb;
+    --o-color: #dc2626;
+    --focus: #f59e0b;
+    --text: #1a202c;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    padding: 1rem;
+  }
+
+  h1 {
+    margin: 0 0 0.5rem;
+    font-size: 1.6rem;
+    text-align: center;
+  }
+
+  .status {
+    margin: 0 0 0.75rem;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    background: #e2e8f0;
+    font-weight: 600;
+    text-align: center;
+    min-height: 1.4em;
+  }
+
+  .status[data-state="x"]      { background: #dbeafe; color: var(--x-color); }
+  .status[data-state="o"]      { background: #fee2e2; color: var(--o-color); }
+  .status[data-state="win-x"]  { background: #bfdbfe; color: var(--x-color); }
+  .status[data-state="win-o"]  { background: #fecaca; color: var(--o-color); }
+  .status[data-state="draw"]   { background: #fef9c3; color: #854d0e; }
+
+  .board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--gap);
+    background: var(--board-bg);
+    padding: var(--gap);
+    border-radius: 12px;
+    width: min(90vw, 420px);
+    aspect-ratio: 1 / 1;
+  }
+
+  .cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    border: none;
+    border-radius: 8px;
+    background: var(--cell-bg);
+    color: var(--text);
+    font-size: clamp(2rem, 10vw, 4rem);
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+
+  .cell:hover:not([disabled]):not(.occupied) { background: #e8f0fe; }
+
+  .cell:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: -3px;
+  }
+
+  /* Cells become non-interactive once occupied or the game ends */
+  .cell[disabled] {
+    cursor: default;
+  }
+
+  .cell.occupied {
+    cursor: default;
+    user-select: none;
+  }
+
+  .cell.x { color: var(--x-color); }
+  .cell.o { color: var(--o-color); }
+
+  .cell.winline { background: #d1fae5; }
+
+  .controls {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  button.restart {
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0.6rem 1.2rem;
+    border: 2px solid var(--board-bg);
+    border-radius: 8px;
+    background: var(--cell-bg);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  button.restart:hover { background: #e2e8f0; }
+  button.restart:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+</style>
+</head>
+<body>
+  <h1 id="title">Tic-Tac-Toe</h1>
+
+  <p id="status" class="status" role="status" aria-live="polite" data-state="x">Current player: X</p>
+
+  <div id="board" class="board" role="grid" aria-label="Tic-tac-toe board">
+    <div class="row" role="row">
+      <button class="cell" id="c0" role="gridcell" aria-label="Row 1, column 1, empty"></button>
+      <button class="cell" id="c1" role="gridcell" aria-label="Row 1, column 2, empty"></button>
+      <button class="cell" id="c2" role="gridcell" aria-label="Row 1, column 3, empty"></button>
+    </div>
+    <div class="row" role="row">
+      <button class="cell" id="c3" role="gridcell" aria-label="Row 2, column 1, empty"></button>
+      <button class="cell" id="c4" role="gridcell" aria-label="Row 2, column 2, empty"></button>
+      <button class="cell" id="c5" role="gridcell" aria-label="Row 2, column 3, empty"></button>
+    </div>
+    <div class="row" role="row">
+      <button class="cell" id="c6" role="gridcell" aria-label="Row 3, column 1, empty"></button>
+      <button class="cell" id="c7" role="gridcell" aria-label="Row 3, column 2, empty"></button>
+      <button class="cell" id="c8" role="gridcell" aria-label="Row 3, column 3, empty"></button>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="restart" class="restart" type="button">Restart game</button>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    var cells = Array.prototype.slice.call(document.querySelectorAll(".cell"));
+    var statusEl = document.getElementById("status");
+    var restartBtn = document.getElementById("restart");
+
+    var WIN_LINES = [
+      [0, 1, 2],
+      [3, 4, 5],
+      [6, 7, 8],
+      [0, 3, 6],
+      [1, 4, 7],
+      [2, 5, 8],
+      [0, 4, 8],
+      [2, 4, 6]
+    ];
+
+    var marks = new Array(9).fill(null); // "X", "O" or null
+    var currentPlayer = "X";
+    var gameOver = false;
+
+    function labelFor(index, mark) {
+      var row = Math.floor(index / 3) + 1;
+      var col = (index % 3) + 1;
+      var state = mark === null ? "empty" : mark + ", marked";
+      return "Row " + row + ", column " + col + ", " + state;
+    }
+
+    function setStatus(text, state) {
+      statusEl.textContent = text;
+      statusEl.setAttribute("data-state", state);
+    }
+
+    function winningLine(player) {
+      for (var i = 0; i < WIN_LINES.length; i++) {
+        var line = WIN_LINES[i];
+        if (marks[line[0]] === player &&
+            marks[line[1]] === player &&
+            marks[line[2]] === player) {
+          return line;
+        }
+      }
+      return null;
+    }
+
+    function renderCell(index) {
+      var btn = cells[index];
+      var mark = marks[index];
+      btn.textContent = mark === null ? "" : mark;
+      btn.classList.toggle("occupied", mark !== null);
+      btn.classList.toggle("x", mark === "X");
+      btn.classList.toggle("o", mark === "O");
+      btn.setAttribute("aria-label", labelFor(index, mark));
+      if (mark !== null) {
+        // Occupied cells cannot be played again: remove from tab order
+        // and mark disabled for assistive tech.
+        btn.setAttribute("disabled", "");
+        btn.setAttribute("tabindex", "-1");
+      }
+    }
+
+    function disableAllCells() {
+      // After a win or draw no further moves are possible.
+      cells.forEach(function (btn) {
+        btn.setAttribute("disabled", "");
+        btn.setAttribute("tabindex", "-1");
+      });
+    }
+
+    function onCellClick(index) {
+      if (gameOver || marks[index] !== null) {
+        return; // ignore clicks after game end or on occupied cells
+      }
+
+      marks[index] = currentPlayer;
+      renderCell(index);
+
+      var line = winningLine(currentPlayer);
+      if (line) {
+        gameOver = true;
+        line.forEach(function (i) { cells[i].classList.add("winline"); });
+        disableAllCells();
+        setStatus("Game over: " + currentPlayer + " wins!", "win-" + currentPlayer.toLowerCase());
+        return;
+      }
+
+      if (marks.indexOf(null) === -1) {
+        gameOver = true;
+        disableAllCells();
+        setStatus("Game over: Draw — the board is full.", "draw");
+        return;
+      }
+
+      currentPlayer = currentPlayer === "X" ? "O" : "X";
+      setStatus("Current player: " + currentPlayer, currentPlayer.toLowerCase());
+    }
+
+    function resetGame() {
+      marks = new Array(9).fill(null);
+      currentPlayer = "X";
+      gameOver = false;
+      cells.forEach(function (btn, i) {
+        btn.classList.remove("occupied", "x", "o", "winline");
+        btn.removeAttribute("disabled");
+        btn.removeAttribute("tabindex");
+        btn.textContent = "";
+        btn.setAttribute("aria-label", labelFor(i, null));
+      });
+      setStatus("Current player: X", "x");
+    }
+
+    cells.forEach(function (btn, i) {
+      btn.setAttribute("type", "button");
+      btn.addEventListener("click", function () { onCellClick(i); });
+    });
+
+    restartBtn.addEventListener("click", function () { resetGame(); });
+
+    // Initial state
+    resetGame();
+  })();
+  </script>
+</body>
+</html>
