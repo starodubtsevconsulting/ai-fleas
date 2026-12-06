@@ -4,6 +4,11 @@
 
 [Writing](../writing.workflow.md), step 5. Format and verify an unpublished destination draft without releasing it.
 
+An author may separately request local narrated-video production for the exact archived article through the
+[repository-owned narrated-video skill](../../../ai-commands/content/writing/skills/narrated-video/SKILL.md). That
+optional artifact-production work remains outside destination preparation and the managed Router: it creates local
+archive artifacts only and never authorizes an upload, schedule, submission, or publication.
+
 ## Entry
 
 A verified archived article, explicit profile-selected destination set, permitted access, and existing draft identities

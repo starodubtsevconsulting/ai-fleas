@@ -51,6 +51,7 @@ skill's authorized fallback. Keep generated audio from autoplaying unless the hu
 | "Prepare this for Medium." | Use only the configured Medium account to prepare an unpublished draft, archive its exact URL and state, expose the destination and proposed-review references to the Router, and stop before publication. |
 | "Get it reviewed." | Prepare a clean, revision-specific review brief for the Router result; do not self-certify or contact Reviewer directly. |
 | "Get this PR reviewed." | Put the exact article and its referenced assets on the PR branch before returning `review_ready`; identify the remote PR head and content hashes in the review packet. |
+| "Make a narrated YouTube video from this." | Only when the author explicitly requests local production, apply the repository-owned [narrated-video skill](../../../../ai-commands/content/writing/skills/narrated-video/SKILL.md) to the exact finished source and authorized archive. Return the local artifacts and verification; do not upload, schedule, submit, publish, or treat the request as a destination-preparation or Router-stage change. |
 
 ## Work and completion
 

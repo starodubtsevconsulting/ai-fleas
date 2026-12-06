@@ -138,6 +138,8 @@ Model choice must follow writing intent, quality target, and speed/cost constrai
 
 ## Linked Commands
 
+- Optional local narrated-video production:
+  - `ai-commands/content/writing/skills/narrated-video/SKILL.md`
 - Optional narration/audio generation:
   - `ai-commands/content/tts/tts.command.md`
 - Optional browser-visible presentation:
@@ -147,6 +149,10 @@ Model choice must follow writing intent, quality target, and speed/cost constrai
   - `ai-commands/utility/plan/plan.command.md`
 
 These are physical catalog paths for documentation only. Workflows and profiles should reference the logical command IDs (`tts`, `show-context`, `session`, `plan`).
+
+When an author explicitly asks for a narrated YouTube-style video of a finished story or article, use the local
+[narrated-video skill](skills/narrated-video/SKILL.md). It produces archive-owned media artifacts only; it does not
+choose a destination, alter Writing's managed Router stages, or authorize upload, scheduling, submission, or publication.
 
 ## Usage (workflow mapping)
 
