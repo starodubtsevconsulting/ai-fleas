@@ -9,6 +9,13 @@ An author may separately request local narrated-video production for the exact a
 optional artifact-production work remains outside destination preparation and the managed Router: it creates local
 archive artifacts only and never authorizes an upload, schedule, submission, or publication.
 
+An author may separately request a local paperback, ebook, or direct-sale PDF package through the
+[repository-owned book-production skill](../../../ai-commands/content/writing/skills/book-production/SKILL.md).
+Use the book’s series and release specs for edition choices and return the local package for author review.
+If the author separately requests Amazon KDP work, use the skill’s
+[KDP runbook](../../../ai-commands/content/writing/skills/book-production/references/amazon-kdp.md)
+and store the destination answers with the book release. A local package does not authorize upload or publication.
+
 ## Entry
 
 A verified archived article, explicit profile-selected destination set, permitted access, and existing draft identities
