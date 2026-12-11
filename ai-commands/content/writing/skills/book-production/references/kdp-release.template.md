@@ -6,7 +6,7 @@ Copy this note beside the book edition spec. Use one record per format or separa
 | --- | --- |
 | Format, language, edition | |
 | Title, subtitle, author, contributors | |
-| Imprint and optional ISBN | |
+| Imprint and ISBN | Record the paperback ISBN source and the assigned ISBN. Kindle ISBN is optional |
 | Description | Link to approved copy |
 | Publishing and territorial rights | |
 | Audience, categories, keywords | |
@@ -18,7 +18,7 @@ Copy this note beside the book edition spec. Use one record per format or separa
 | DRM and KDP Select | |
 | Primary marketplace, price and royalty plan | |
 | Secondary marketplace overrides | |
-| Paperback settings | Trim, ink, paper, bleed, wrap, proof |
+| Paperback settings | Trim, ink, paper, interior bleed, finish, page count, wrap and barcode placement |
 | Exact KDP draft or edition | |
 | Current verified status and date | |
 | Kindle or print preview findings | |
