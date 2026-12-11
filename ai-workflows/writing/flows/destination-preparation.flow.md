@@ -19,6 +19,8 @@ and store the destination answers with the book release. For paperback, follow t
 from the linked KDP draft through ISBN, Print Previewer and saved marketplace prices. Record the latest verified
 Bookshelf state after any authorized submission. A local package does not authorize upload or publication.
 
+For a book serialized on Substack, use the [Substack chapter and collection guide](../../../ai-commands/content/writing/skills/book-production/references/substack.md). Review the chapter and its proposed index entry together. Add the reader-facing link to the live index after verifying the chapter is published and the request authorizes the index update.
+
 ## Entry
 
 A verified archived article, explicit profile-selected destination set, permitted access, and existing draft identities
