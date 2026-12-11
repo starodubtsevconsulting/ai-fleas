@@ -14,7 +14,10 @@ An author may separately request a local paperback, ebook, or direct-sale PDF pa
 Use the book’s series and release specs for edition choices and return the local package for author review.
 If the author separately requests Amazon KDP work, use the skill’s
 [KDP runbook](../../../ai-commands/content/writing/skills/book-production/references/amazon-kdp.md)
-and store the destination answers with the book release. A local package does not authorize upload or publication.
+and store the destination answers with the book release. For paperback, follow the
+[paperback setup sequence](../../../ai-commands/content/writing/skills/book-production/references/amazon-kdp.md#paperback-setup)
+from the linked KDP draft through ISBN, Print Previewer and saved marketplace prices. Record the latest verified
+Bookshelf state after any authorized submission. A local package does not authorize upload or publication.
 
 ## Entry
 
