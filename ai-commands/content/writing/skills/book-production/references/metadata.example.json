@@ -1,0 +1,38 @@
+{
+  "title": "Sample Book",
+  "author": "Sample Author",
+  "imprint": "Sample Press",
+  "language": "en",
+  "year": 2026,
+  "edition": "First edition",
+  "copyright_holder": "Sample Author",
+  "genre": "Fiction",
+  "isbn": null,
+  "identifier": "urn:uuid:df4b009a-e0b2-4b7c-af80-a5e194b527c4",
+  "modified": "2026-01-01T00:00:00Z",
+  "dedication": ["Replace with approved dedication."],
+  "production_note": "Replace with the approved production note.",
+  "about": "Replace with approved author and imprint copy.",
+  "description": ["Replace with approved book description."],
+  "ai_use": {"prose": "Confirm with author", "cover": "Confirm with author"},
+  "chapters": [
+    ["Chapter I — An Opening", "en/chapter 1/Chapter I - An Opening.md"]
+  ],
+  "print": {
+    "trim": [5, 8],
+    "inside": 0.65,
+    "outside": 0.55,
+    "top": 0.65,
+    "bottom": 0.7,
+    "indent": 0.18,
+    "font_size": 12,
+    "leading": 15.6,
+    "bleed": 0.125,
+    "spine_per_page": 0.0025,
+    "paper": "cream"
+  },
+  "fonts": {
+    "regular": "fonts/regular-variable.ttf",
+    "italic": "fonts/italic-variable.ttf"
+  }
+}
