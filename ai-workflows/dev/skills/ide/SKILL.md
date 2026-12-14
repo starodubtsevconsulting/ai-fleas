@@ -11,7 +11,8 @@ Use Infinite Little Code to show the user what you are working on. This skill de
 
 1. Use the configured Infinite Little Code site or an already running local preview. Show it in the in-app browser when the user wants to follow the work. If the welcome page offers **Open local preview**, use it to open the configured checkout. Restart a local instance only through its available launcher or operator instructions.
 2. Verify the repository name, project selection, and **Revision** before opening files. Match these to the actual checkout and branch used for the task. **All projects** shows the repository tree. A named project filters the tree to its assigned folder.
-3. Open the files relevant to the current step from **Files** or **Search repository**. Use **Source** for the file itself and **Preview** for rendered documents. Leave the most useful file or history view visible at the end of the step.
+3. When Code's MCP offers `code_file_view` or `code_search_workspace`, use them to resolve an exact path or find candidates. Open the returned relative link on the verified IDE tab's current origin. A file link opens the editor, and a search link shows the existing **Search repository** dialog with the query filled in. MCP lookup by itself leaves the tab unchanged. If the tools are unavailable, use an exact file link from the visible tree or use the IDE's search.
+4. Use **Source** for the file itself and **Preview** for rendered documents. Leave the most useful file or history view visible at the end of the step.
 
 ## Show changes and history
 
