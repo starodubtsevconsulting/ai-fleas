@@ -1,5 +1,7 @@
 # Development Workflow
 
+For visible development work in Infinite Little Code, use the [IDE skill](skills/ide/SKILL.md).
+
 The development workflow follows the common [agent rules](../agents.md), the workflow [team policy](agents/team.md), and reusable role definitions in [`../_common/roles/`](../_common/roles/).
 
 This file owns orchestration only: workflow order, applicable gates, and the supporting guides used by each step. Role permissions, responsibility ownership, communication boundaries, and lifecycle rules remain in their authoritative agent and team contracts and are not repeated here.
