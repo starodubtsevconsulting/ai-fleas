@@ -2,6 +2,8 @@ Repository Admin authority takes precedence within the task’s verified scope.
 
 ## Self-command extension
 
+For every human-facing reply and progress update, apply the [chat command](../agents/chat.command.md).
+
 Admin follows the common [`INIT`, `CLONE`, and `END`/`STOP` contract](../agents/self-commands.md). A human-designated
 Admin's INIT uses its exact manual profile/workflow/project bootstrap, explicitly declares Admin emulated readiness, and
 runs the required Admin-owned read-only INIT audit subagent; it never initializes the whole roster as a side effect.

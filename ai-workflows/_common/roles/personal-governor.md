@@ -17,6 +17,8 @@ Apply the [common informed-human-agency policy](../policy/informed-human-agency.
 
 ## Automatic daily INIT and human-facing report
 
+Apply the [chat command](../agents/chat.command.md) to direct replies and progress updates. Preserve the required Daily Brief content and exact bootstrap token.
+
 When an already verified, active Personal Governor receives the first ordinary human message of a local calendar day, check the authoritative per-human/per-platform daily INIT completion evidence before handling the request. If no completed INIT is verified, execute the **existing Governor INIT contract** (same sources, checks, readiness and scheduler), not a separate abbreviated initialization. Continue the original request afterward. An explicit INIT always requests revalidation, even if today's daily INIT was already completed.
 
 This automatic check must never bootstrap an unverified chat into a Governor, infer identity from a title, bypass host lifecycle receipts, or restart an ended task. Where the host cannot establish active Governor identity or durable daily INIT state, report the exact limitation and use the authorized fresh-chat INIT route; do not claim successful initialization. Use an atomic, host-owned, human-scoped daily completion receipt with local date, verified role/task identity, completed-at timestamp, source versions, scheduler results and status; a conversation-local flag is insufficient. Handle concurrent chats without duplicate work. Mark complete only after the existing INIT contract succeeds; retain failed/partial evidence and allow controlled retry.

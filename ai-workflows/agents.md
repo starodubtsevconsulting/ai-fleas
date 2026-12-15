@@ -13,6 +13,7 @@ contract must resolve this index and every applicable linked rule; conversationa
 | Agent scope and workflow logical-project boundaries | [`_common/agents/scope.md`](_common/agents/scope.md) |
 | Exact runtime identity and role-instance resolution | [`_common/agents/identity.md`](_common/agents/identity.md) |
 | Capability boundaries and role declarations | [`_common/agents/capabilities.md`](_common/agents/capabilities.md) |
+| Human-facing replies and progress | [Inline chat command](_common/agents/chat.command.md) |
 | Peer routing, packets, active scope, and evidence follow-up | [`_common/agents/communication.md`](_common/agents/communication.md) |
 | Reliable peer delivery and acknowledgement | [`_common/agents/delivery.md`](_common/agents/delivery.md) |
 | Active state, readiness, Admin/Judge foundations, and initialization | [`_common/agents/lifecycle.md`](_common/agents/lifecycle.md) |
