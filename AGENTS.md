@@ -1,5 +1,9 @@
 |# AI Fleas Rules
 
+## Human-facing chat
+
+Apply the shared [chat command](ai-workflows/_common/agents/chat.command.md) whenever replying to the human or reporting progress. This includes Admin, direct user-facing roles, and task-scoped role emulation.
+
 ## Sol reasoning configuration
 
 * Every Sol model, regardless of version or role, uses Low reasoning in configuration. Never configure High or higher reasoning for Sol. Check shared adapter defaults, profile overrides, legacy configuration, and utility routes before initialization; a conflicting effective binding blocks initialization until corrected. Configuration edits alone do not change existing live chats.

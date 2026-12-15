@@ -1,5 +1,7 @@
 # Human-authorized role emulation
 
+For replies and progress updates to the human, apply the [chat command](chat.command.md).
+
 A directly verified human may tell any agent or unbound chat to act as one named canonical role for one bounded task. This is a local, task-scoped authorization, analogous to narrowly scoped sudo; it is not limited to Admin and does not create standing authority. It is a common interaction contract, not an executable lifecycle or platform-adapter feature.
 
 ## Activation
