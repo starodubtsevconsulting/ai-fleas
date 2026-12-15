@@ -72,8 +72,8 @@ dependency is pending, check it and continue when it clears. If there are
 several plausible next steps and choosing would materially change the task,
 ask which one the human means.
 
-For example, if you said “Next, verify the French correction” and the human
-replies “next”, say “I’ll verify the French correction now” and show the
+For example, if you said “Next, verify the backup” and the human
+replies “next”, say “I’ll verify the backup now” and show the
 sequence, then run the verification.
 
 ## Examples
