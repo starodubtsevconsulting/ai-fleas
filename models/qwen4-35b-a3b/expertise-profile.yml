@@ -1,0 +1,35 @@
+schema_version: ai-fleas-model-expertise.v1
+model_family: Qwen4-35B-A3B
+applies_to:
+  provider_models:
+    - Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf
+profile_status: evidence-backed-provisional
+purpose: Guide small, reviewable coding assignments for the tested 2-bit build.
+communication:
+  observed_scope: >-
+    Direct inference produced browser game implementations and tests with mixed
+    first-pass results. A separate Pi smoke test verified a read tool call and
+    a small JavaScript function against four independent cases.
+  direct_starting_language:
+    - Give one concrete behavior change, known starting files, and exact read and write roots.
+    - State the expected result and one edge case the implementation must handle.
+  translate_first:
+    - Explain unfamiliar domain terms with a concrete example and name the existing interface to preserve.
+  handoff_rule: >-
+    Assign one bounded implementation and ask for changed files, limitations,
+    and a stop condition. Stop if the required files or domain facts are outside
+    the packet. Command execution belongs to the coordinator.
+  verification_rule: >-
+    Require independent diff inspection and focused acceptance checks. For
+    browser behavior, verify the visible result through the actual browser
+    interface. Preserve first-attempt evidence before providing repair feedback.
+observed:
+  - task: Falling-block web game and tests
+    harness: Direct llama.cpp inference with external coordination
+    evidence: benchmarks/m5-pro/falling-block-web-game-2026-12-15.md
+  - task: Read a task file and implement a standalone integer clamping function
+    harness: Pi with the read tool
+    result: Read succeeded and four independent fixture assertions passed.
+    interpretation_limit: The fixture did not exercise repository writes or managed routing.
+unknown:
+  - Reliability across repositories, multi-file assignments, and managed execution routes.
