@@ -23,6 +23,8 @@ Memory values are snapshots, not a cold-load or sustained long-context peak. Swa
 - [One-shot prompts](../../prompts/falling-block-one-shot.md) includes the first single-file request and the later request for unit and headless-browser tests in one reply.
 - [Staged test-first prompts](../../prompts/falling-block-test-first.md) includes the prompt that generated the unit and browser suites before implementation, plus the follow-up that used those suites as the contract.
 
+- [Supervision guide](../../prompts/supervision.md) explains when to record a first attempt, run regression checks, and relay test failures in an authorized repair round.
+
 ## Results by run
 
 | Run | Outcome |

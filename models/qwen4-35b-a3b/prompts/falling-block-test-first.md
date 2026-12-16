@@ -26,3 +26,5 @@ Browser suite:
 ## Run and record
 
 Save the generated files as named in each prompt. Serve the app with a local HTTP server and install Playwright and Chrome for the browser suite. Run both suites from the app directory with `node --test engine.test.cjs browser.test.cjs`. Preserve this first implementation result before sending the failure output back to the model. After each model-authored repair, rerun both suites and record the separate outcome. The pilot used run-specific diagnostic prompts after phase 2.
+
+See the [supervision guide](supervision.md) for recording first attempts and running authorized repair rounds.
