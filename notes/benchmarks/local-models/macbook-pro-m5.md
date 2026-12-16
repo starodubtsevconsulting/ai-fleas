@@ -52,3 +52,7 @@ Record:
 - power/thermal behavior for sustained operation
 
 The result should establish where the MacBook belongs in the local compute hierarchy and whether a ~30B model makes it a practical medium-size worker.
+
+## M5 Pro pilot
+
+A 48 GiB M5 Pro configuration was evaluated separately with a 2-bit Qwen4-35B-A3B build. The pilot records direct inference measurements, first-pass browser failures, and test results after guided repairs. [M5 Pro coding delegation pilot](../../../models/qwen4-35b-a3b/benchmarks/m5-pro/falling-block-web-game-2026-12-15.md)
