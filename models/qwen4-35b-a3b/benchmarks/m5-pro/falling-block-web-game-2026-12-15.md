@@ -18,6 +18,11 @@ This exploratory pilot asked whether a local model could take a bounded web-deve
 
 Memory values are snapshots, not a cold-load or sustained long-context peak. Swap was present. The short-prompt measurement does not establish memory requirements at full configured context. Power and accelerator utilization were not recorded. [Model card](https://huggingface.co/Qwen/Qwen4-35B-A3B) · [GGUF build](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF)
 
+## Reuse the prompts
+
+- [One-shot prompts](../../prompts/falling-block-one-shot.md) includes the first single-file request and the later request for unit and headless-browser tests in one reply.
+- [Staged test-first prompts](../../prompts/falling-block-test-first.md) includes the prompt that generated the unit and browser suites before implementation, plus the follow-up that used those suites as the contract.
+
 ## Results by run
 
 | Run | Outcome |
