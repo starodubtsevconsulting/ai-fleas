@@ -63,7 +63,6 @@ tracker status never marks an unresolved item complete.
 `ai-commands/springboot/springboot.command.md` and `ai-commands/smoke-tests/smoke-tests.command.md`)
 - Snyk report is clean/acceptable post-merge to `main`, unless the selected project entry in
 the selected profile project definition (`AI_PROFILE_PROJECT_FILE`) marks Snyk as not required. (use `ai-commands/snyk/snyk.command.md`)
-- IDE settings are aligned for the project. (use `ai-commands/ide/ide.command.md`)
 - A short spoken wrap-up is generated via `ai-commands/voice-report/app.sh` according to
 `ai-commands/voice-report/voice-report.command.md`; final completion is mandatory here, and milestone-level use may happen
 earlier in the workflow.
