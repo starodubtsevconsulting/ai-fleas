@@ -116,7 +116,6 @@ function normalize(content, commandId) {
 }
 
 const entryPointOverrides = {
-  ide: ['ide-intellij-idea.command.sh', 'ide-vscode.command.sh'],
   springboot: ['springboot-run.command.sh'],
   'springboot-log': ['springboot-log.command.sh'],
   'springboot-stop': ['springboot-stop.command.sh']

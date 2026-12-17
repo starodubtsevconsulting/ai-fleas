@@ -21,7 +21,6 @@ git/git.command.md	command-runner	-	-	-	-
 gpt-agents/gpt-agents.command.md	workflow-agent-initializer	-	-	-	-
 hermes-agents/hermes-agents.command.md	command-runner	-	-	-	-
 hurl-test-runner/hurl-test-runner.command.md	command-runner	-	-	-	-
-ide/ide.command.md	command-runner	-	-	-	-
 init-prompt/init-prompt.command.md	command-runner	-	-	-	-
 install/install.command.md	command-runner	-	-	-	-
 install/grapheneos/install-grapheneos.command.md	command-runner	-	-	-	-
