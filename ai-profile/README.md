@@ -114,6 +114,8 @@ A platform means the selected application plus its bundled harness. Model and pr
 change platform selection. Legacy `agent_platform`/`agent_platforms` and separately selected workflow harnesses are rejected.
 The sanitized Dev example selects `platform: codex-app` to match its GPT adapter; its former `harness: pi` was not a registered application.
 
+See [example model bindings by inference location](#example-model-bindings-by-inference-location).
+
 The consuming host reads this entry point through one typed profile reader. It parses YAML once, rejects duplicate keys,
 malformed workflow/project collections, unsupported top-level project placement, missing workflow paths, unsafe alias
 expansion, and oversized profile files before repositories or the UI consume profile data. Repositories use the normalized
@@ -153,6 +155,38 @@ and the profile-qualified workflows it may use. These authorizations belong to t
 Governor role or its runtime binding. Profile authorization and workflow authorization are independent: access to a profile
 does not implicitly grant access to all workflows in that profile. When an authorized work profile adds or removes a
 workflow, update the human allowlist deliberately and run the example validator.
+
+### Example model bindings by inference location
+
+The **platform** runs the agent. The **workspace** is where its tools operate.
+The **provider** serves the model. The **connection** determines how the
+platform reaches that provider, and **reasoning effort** is a separate model
+setting where the platform supports it.
+
+| Dev role | Platform | Workspace | Inference location | Provider and model | Reasoning |
+|---|---|---|---|---|---|
+| Coder | Pi CLI | Local checkout | Local, on the workstation | Example workstation provider and `example-workstation-coder` | Inherit |
+| Reviewer | Pi CLI | Local checkout | Self-hosted remote, on a separate GPU host | Example GPU provider and `example-gpu-reviewer` | Low, if supported |
+| Reviewer | Codex App | Local checkout | Managed cloud | OpenAI and `gpt-6.2-sol` | Low |
+
+These rows are illustrative alternatives. Each platform uses its own
+configuration format. A local Codex workspace can use cloud inference, and a
+local Pi process can use a model on a separate machine.
+
+For self-hosted providers, a role binding can select a provider ID, a named
+connection, and a model alias. The provider catalog resolves the connection
+to an endpoint and the alias to the exact model ID sent to that endpoint. In
+the [example provider catalog](example/local-ai-providers.yml), `local`
+selects the LAN endpoint and `remote` selects the external endpoint for the
+same self-hosted provider. Both routes reach inference on a separate host.
+
+For a Pi delegation setup that supports inheritance, an inherited binding
+uses the calling Pi session’s active provider and exact model ID. This allows
+several roles to share one model while each delegated Pi process has its own
+conversation. A role can select a different provider and model where the
+adapter supports that override. Check that the selected connection is
+reachable and that the provider exposes the exact configured model before
+using the binding.
 
 ## Command override scopes
 

@@ -13,11 +13,11 @@ portable_manifest: ../../../../ai-workflows/financial-insights/agents.yml
 role_endpoints:
   - role: admin
     title: "🔑 Admin"
-    model: gpt-5.6-sol
+    model: gpt-6.2-sol
     reasoning: low
   - role: bookkeeper
     title: "📒 Bookkeeper"
-    model: gpt-5.6-sol
+    model: gpt-6.2-sol
     reasoning: low
 
 role_contracts:

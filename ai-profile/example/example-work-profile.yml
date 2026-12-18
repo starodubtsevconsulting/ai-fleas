@@ -39,7 +39,7 @@ system_agent:
   platform_bindings:
     codex-app:
       title: "example-system"
-      model: gpt-5.6-luna
+      model: gpt-6-luna
       reasoning: low
       readiness_token: SYSTEM_READY
     hermes-app:
