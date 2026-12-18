@@ -7,6 +7,8 @@ The current adapters do not read the shared route entries below. The
 `workflows.dev.model_choices` setting. Select `--model dedicated-coder` or
 `--model shared-gpu` when preparing or launching the Dev Coder with that
 example profile. These switches select the Coder's model before launch.
+The Pi example uses `loopback` for the workstation endpoint and `lan` for
+the separate GPU host.
 
 Each role lists the routes it may use, in preference order. A route identifies a
 delegate platform and an inference binding. Multiple roles can reference the
@@ -22,7 +24,7 @@ routes:
   gpu-host:
     platform: pi-cli
     provider: rtx-3080-ti-model-provider
-    connection: local
+    connection: lan
     model: qwen-hermes
   cloud:
     platform: codex-app

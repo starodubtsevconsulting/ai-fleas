@@ -14,21 +14,21 @@ workflows:
       main:
         provider: workstation-model-provider
         model: qwen4-local
-        connection: local
+        connection: loopback
         context_window_tokens: 65536
       auxiliary:
         provider: rtx-3080-ti-model-provider
         model: qwen-hermes
-        connection: local
+        connection: lan
         context_window_tokens: 65536
     model_choices:
       dedicated-coder:
         provider: workstation-model-provider
         model: qwen4-local
-        connection: local
+        connection: loopback
         context_window_tokens: 65536
       shared-gpu:
         provider: rtx-3080-ti-model-provider
         model: qwen-hermes
-        connection: local
+        connection: lan
         context_window_tokens: 65536
