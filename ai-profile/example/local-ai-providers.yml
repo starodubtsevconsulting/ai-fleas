@@ -8,9 +8,9 @@ providers:
     label: Example workstation model provider
     protocol: openai-compatible
     endpoint:
-      default: local
+      default: loopback
       connections:
-        local:
+        loopback:
           url: http://127.0.0.1:8094/v1
     models:
       - id: qwen4-local
@@ -23,8 +23,9 @@ providers:
       default: local
       connections:
         # 192.0.2.0/24 is reserved for documentation and cannot identify a real host.
-        local:
+        lan: &rtx-lan
           url: http://192.0.2.27:8080/v1
+        local: *rtx-lan # Compatibility for existing example consumers.
         remote:
           # Must match the corresponding Cloudflare target's public hostname.
           url: https://rtx3080ti-model.example.invalid/v1
