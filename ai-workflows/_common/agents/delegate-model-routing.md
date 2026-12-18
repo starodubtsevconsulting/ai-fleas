@@ -68,6 +68,8 @@ instance or bypass a role, command, or approval gate.
 
 ## Example
 
+See the [public example role model lists](../../../ai-profile/example/delegate-model-routing.md) for an illustrative configuration.
+
 A profile approves inherited workstation inference, a self-hosted GPU
 delegate, and a managed cloud route for Coder. The parent is using the
 workstation's only inference slot. The GPU delegate reports a free slot, so
