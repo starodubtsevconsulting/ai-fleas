@@ -56,6 +56,10 @@ inference capacity.
    capacity signal, use the configured preference and the dispatcher's
    known in-flight reservations, recording that provider load is unknown.
    GPU utilization alone does not establish that a server has no free slot.
+   SC Dev Admin skips a busy local Coder location and checks only other models
+   explicitly listed for Coder. Changing the connection to the same busy
+   inference location does not provide an alternative. A pinned assignment
+   or an assignment with no ready approved alternative stops before dispatch.
 4. Reserve capacity before dispatch. Use the profile's preference order to
    break ties. If every eligible route is busy, queue the assignment within
    its configured wait budget or report that no slot is available.
