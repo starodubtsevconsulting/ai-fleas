@@ -124,7 +124,7 @@ workflows:
     platform: codex-app
     local_ai:
       providers_config: local-ai-providers.yml
-      provider: asus-gx10-model-provider
+      provider: example-gpu-model-provider
       model: qwen-coder
     commands:
       - coding
@@ -214,7 +214,7 @@ workflows:
     agent_providers_config: workflows-config/youtube/agent-providers.example.yml
     local_ai:
       providers_config: local-ai-providers.yml
-      provider: asus-gx10-model-provider
+      provider: example-gpu-model-provider
       model: qwen-coder
     commands: [hermes-agents, writing, tts, lyrics-timestamp, kdenlive, video-handwriting-effect]
     projects:
@@ -223,7 +223,7 @@ workflows:
     platform: hermes-app
     local_ai:
       providers_config: local-ai-providers.yml
-      provider: asus-gx10-model-provider
+      provider: example-gpu-model-provider
       model: qwen-coder
     commands:
       - writing
@@ -277,7 +277,7 @@ workflows:
     platform: hermes-app
     local_ai:
       providers_config: local-ai-providers.yml
-      provider: asus-gx10-model-provider
+      provider: example-gpu-model-provider
       model: qwen-coder
     commands:
       - hermes-agents
