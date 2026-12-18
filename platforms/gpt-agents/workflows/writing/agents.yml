@@ -25,19 +25,19 @@ role_endpoints:
   # Router map deliberately contains no Admin-owned stage.
   - role: admin
     title: "🔑 Admin"
-    model: gpt-5.6-sol
+    model: gpt-6.2-sol
     reasoning: low
   - role: writer
     title: "✍️ Writer"
-    model: gpt-5.6-terra
+    model: gpt-6.1-terra
     reasoning: low
   - role: reviewer
     title: "🔎 Reviewer"
-    model: gpt-5.6-sol
+    model: gpt-6.2-sol
     reasoning: low
   - role: release-coordinator
     title: "🗓️ Release Coordinator"
-    model: gpt-5.6-terra
+    model: gpt-6.1-terra
     reasoning: low
 
 role_contracts:

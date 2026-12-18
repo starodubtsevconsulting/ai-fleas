@@ -30,27 +30,27 @@ workflow_runtime:
 role_endpoints:
   - role: admin
     title: "🔑 Admin"
-    model: gpt-5.6-sol
+    model: gpt-6.2-sol
     reasoning: low
   - role: designer-reviewer
     title: "💬 Designer Reviewer"
-    model: gpt-5.6-sol
+    model: gpt-6.2-sol
     reasoning: low
   - role: judge
     title: "⚖️ Judge"
-    model: gpt-5.6-terra
+    model: gpt-6.1-terra
     reasoning: low
   - role: manager
     title: "🤖 Manager"
-    model: gpt-5.6-luna
+    model: gpt-6-luna
     reasoning: medium
   - role: ui-acceptance-tester
     title: "🖥️ UI Acceptance Tester"
-    model: gpt-5.6-terra
+    model: gpt-6.1-terra
     reasoning: low
   - role: smoke-tester
     title: "🔎 Smoke Tester"
-    model: gpt-5.6-terra
+    model: gpt-6.1-terra
     reasoning: low
 
 # These portable roles are fulfilled by profile-owned execution routes. They
