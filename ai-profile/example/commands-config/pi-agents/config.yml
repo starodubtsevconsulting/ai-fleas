@@ -12,8 +12,8 @@ workflows:
     agent_directory: .local/pi-agents/dev
     models:
       main:
-        provider: asus-gx10-model-provider
-        model: qwen-coder
+        provider: workstation-model-provider
+        model: qwen4-local
         connection: local
         context_window_tokens: 65536
       auxiliary:
@@ -23,8 +23,8 @@ workflows:
         context_window_tokens: 65536
     model_choices:
       dedicated-coder:
-        provider: asus-gx10-model-provider
-        model: qwen-coder
+        provider: workstation-model-provider
+        model: qwen4-local
         connection: local
         context_window_tokens: 65536
       shared-gpu:

@@ -3,6 +3,18 @@
 schema_version: local-ai-providers.v1
 
 providers:
+  # Loopback refers to the machine launching Pi.
+  - id: workstation-model-provider
+    label: Example workstation model provider
+    protocol: openai-compatible
+    endpoint:
+      default: local
+      connections:
+        local:
+          url: http://127.0.0.1:8094/v1
+    models:
+      - id: qwen4-local
+        provider_model: example-qwen4-35b
   # A smaller local GPU host can serve the profile-scoped System agent.
   - id: rtx-3080-ti-model-provider
     label: NVIDIA GeForce RTX 3080 Ti model provider
