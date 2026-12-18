@@ -6,6 +6,8 @@ evidence, and a stop condition. Starting files are leads, not a complete invento
 read scope and iterate on its own implementation within the write scope; Admin waits for the declared result or blocker
 instead of approving each small step.
 
+When a profile approves multiple targets, see the shared [delegate model routing design](../../../_common/agents/delegate-model-routing.md) for selection before dispatch.
+
 Before selection, resolve the selected **delegate target model** and its registered
 [strategy config](model-profiles/README.md). A workflow's `local_ai.model` selects the caller's Hermes model; it does
 not select the strategy for a distinct Coder target. In the configured Dev route, `qwen-coder` resolves

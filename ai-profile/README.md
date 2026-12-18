@@ -114,7 +114,7 @@ A platform means the selected application plus its bundled harness. Model and pr
 change platform selection. Legacy `agent_platform`/`agent_platforms` and separately selected workflow harnesses are rejected.
 The sanitized Dev example selects `platform: codex-app` to match its GPT adapter; its former `harness: pi` was not a registered application.
 
-See [example model bindings by inference location](#example-model-bindings-by-inference-location).
+See [example model bindings by inference location](#example-model-bindings-by-inference-location). For role-level candidate lists and capacity-based selection, see [delegate model routing](../ai-workflows/_common/agents/delegate-model-routing.md).
 
 The consuming host reads this entry point through one typed profile reader. It parses YAML once, rejects duplicate keys,
 malformed workflow/project collections, unsupported top-level project placement, missing workflow paths, unsafe alias
