@@ -47,8 +47,8 @@ providers:
           protect_last_messages: 8
   # One machine/provider may advertise models used by several workflows; the
   # provider name describes the host rather than one temporary model purpose.
-  - id: asus-gx10-model-provider
-    label: ASUS GX10 model provider
+  - id: example-gpu-model-provider
+    label: Example GPU server model provider
     protocol: openai-compatible
     endpoint:
       default: local
@@ -57,7 +57,7 @@ providers:
           url: http://192.0.2.32:8000/v1
         remote:
           # Must match the corresponding Cloudflare target's public hostname.
-          url: https://gx10-model.example.invalid/v1
+          url: https://gpu-model.example.invalid/v1
           # Secret values are resolved only from the runtime environment.
           headers:
             CF-Access-Client-Id:
