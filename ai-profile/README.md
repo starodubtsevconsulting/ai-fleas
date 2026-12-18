@@ -186,7 +186,7 @@ several roles to share one model while each delegated Pi process has its own
 conversation. A role can select a different provider and model where the
 adapter supports that override. Check that the selected connection is
 reachable and that the provider exposes the exact configured model before
-using the binding.
+using the binding. See the [example with multiple routes per role](example/delegate-model-routing.md) for the proposed configuration shape.
 
 ## Command override scopes
 
