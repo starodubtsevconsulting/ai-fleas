@@ -21,6 +21,27 @@ hosts is two routes. The same inference server reached by LAN and tunnel
 shares one capacity pool. Credentials stay in the provider's configured
 secret binding.
 
+## What the coordinator needs to see
+
+Expose the selected workflow role, its available model choices, and its default
+before the coordinator delegates. Give each choice a stable ID, a description
+of when to select it, and the provider/model binding it resolves to. A role may
+have several choices or only its default. If the default is inheritance,
+describe the active provider and model as the source of that choice.
+
+A machine label can identify a choice in a user request. The adapter must still
+resolve that label through the role's approved choices. Match an explicit
+request to an approved choice and report a blocked selection if the role
+cannot use it. For an ordinary request with no model preference, use the
+configured default. The model running the coordinator can change without
+changing these rules.
+
+In the result, report the role, selected choice, exact model, inference
+machine or managed provider, connection, and execution workspace when known.
+A connection fallback can change how the adapter reaches an inference
+machine. It does not change where the assignment's tools execute or add
+inference capacity.
+
 ## Pick a route before launching
 
 1. Resolve the assigned role and authorized project and effects. Filter the
