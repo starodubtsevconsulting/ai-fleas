@@ -66,8 +66,10 @@ For each routed task:
 2. Before step 3, Admin MUST settle the authorized project, work target, requirements, file scope, allowed effects, and
    completion evidence.
 3. Admin MUST resolve preferred `execution_delegates.dev.coder` and run its declared launcher with
-   `check --project <authorized-project-id>`. A failed
-   check blocks the Coder task. Admin MUST NOT fall back to a GPT roster Coder.
+   `check --project <authorized-project-id>`. If the local inference location is busy, skip dispatch there.
+   For an unpinned assignment, check the next eligible model explicitly approved for the Coder role, using
+   its own route and handoff strategy. If no approved alternative passes readiness, report the blocker.
+   Admin MUST NOT fall back to a GPT roster Coder.
 4. Admin MUST send the bounded implementation assignment with that launcher's
    `run --project <same-project-id> "<assignment>"` action and wait for its terminal
    result. Admin MUST NOT edit the same assigned files while Coder is working.
