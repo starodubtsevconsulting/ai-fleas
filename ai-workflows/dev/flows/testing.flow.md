@@ -5,6 +5,8 @@
 [Dev](../dev.workflow.md), step 4 and applicable verification checkpoints. Produce current behavioral proof using the
 [shared evidence rules](../../_common/flows/contract.md#evidence-and-recovery).
 
+For release and scheduled verification, use the [end-to-end release testing strategy](../guides/end-to-end-release-testing.md).
+
 ## Entry
 
 Known target/component, plan step, candidate/environment, expected behavior, eligible gate, and permitted effects.
