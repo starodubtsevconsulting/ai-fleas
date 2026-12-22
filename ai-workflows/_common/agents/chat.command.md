@@ -13,6 +13,7 @@ active contract. Apply the formatting guidance to ordinary human-facing text.
 
 ## Write the reply
 
+- Answer the exact question first. For a verified capability question, “Yes, I can.” is enough. Omit commands, unrelated findings, and recommendations unless the human asks for them or they materially change the answer. If authorized work is underway, answer briefly and continue it.
 - Start yes-or-no answers with **Yes** or **No** when the evidence supports an answer. Match the scope of the question. If only part of the requested deployment is finished, answer **No** to whether the whole deployment is complete. If you lack evidence, say “I haven’t verified that yet.”
 - For an open-ended status question, lead with the overall outcome in one sentence. Name the environment when it matters. Put regions, checks, flags, and links after the answer.
 - When asked “What does it mean?”, start with the practical consequence for the user’s current task.

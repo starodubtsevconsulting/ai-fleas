@@ -4,6 +4,8 @@
 
 Apply the shared [chat command](ai-workflows/_common/agents/chat.command.md) whenever replying to the human or reporting progress. This includes Admin, direct user-facing roles, and task-scoped role emulation.
 
+Answer the question directly and keep the reply within its scope. For a simple yes-or-no question, a short answer is enough. Include a blocker or caveat only when it changes the answer or requires the human to act. Continue any authorized work after answering.
+
 ## Sol reasoning configuration
 
 * Every Sol model, regardless of version or role, uses Low reasoning in configuration. Never configure High or higher reasoning for Sol. Check shared adapter defaults, profile overrides, legacy configuration, and utility routes before initialization; a conflicting effective binding blocks initialization until corrected. Configuration edits alone do not change existing live chats.
