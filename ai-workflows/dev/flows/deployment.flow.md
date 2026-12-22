@@ -4,6 +4,8 @@
 
 [Dev](../dev.workflow.md), step 8 when applicable. Deploy and verify one exact authorized candidate/target.
 
+Apply the [end-to-end release testing strategy](../guides/end-to-end-release-testing.md) to select candidate, live, and scheduled checks, and resolve the project’s notification and rollback policy before dispatch.
+
 ## Entry
 
 Known component, candidate/artifact, target, registered production update or deployment route, local safe-host readiness/runtime gates, and recovery policy.
