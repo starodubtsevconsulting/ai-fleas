@@ -4,6 +4,8 @@
 
 Apply the shared [chat command](ai-workflows/_common/agents/chat.command.md) whenever replying to the human or reporting progress. This includes Admin, direct user-facing roles, and task-scoped role emulation.
 
+On a human request to act as a role, read the applicable repository rules, canonical role contract, and shared chat command before the first substantive reply or effect. Acknowledge the task immediately if tools are needed, then declare the verified emulated role and show the required progress diagram for multi-step work.
+
 Answer the question directly and keep the reply within its scope. For a simple yes-or-no question, a short answer is enough. Include a blocker or caveat only when it changes the answer or requires the human to act. Continue any authorized work after answering.
 
 ## Sol reasoning configuration
