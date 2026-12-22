@@ -65,14 +65,17 @@ For each routed task:
 1. Admin MUST state which roles it emulates and identify the selected Coder route before the first mutation.
 2. Before step 3, Admin MUST settle the authorized project, work target, requirements, file scope, allowed effects, and
    completion evidence.
-3. Admin MUST resolve preferred `execution_delegates.dev.coder` and run its declared launcher with
-   `check --project <authorized-project-id>`. If the local inference location is busy, skip dispatch there.
-   For an unpinned assignment, check the next eligible model explicitly approved for the Coder role, using
-   its own route and handoff strategy. If no approved alternative passes readiness, report the blocker.
-   Admin MUST NOT fall back to a GPT roster Coder.
-4. Admin MUST send the bounded implementation assignment with that launcher's
-   `run --project <same-project-id> "<assignment>"` action and wait for its terminal
-   result. Admin MUST NOT edit the same assigned files while Coder is working.
+3. Every caller of the configured Coder MUST resolve the intended backend and run its declared read-only
+   `check --project <authorized-project-id>` against the exact checkout, with the backend selected explicitly when the
+   launcher supports multiple backends. Confirm the Coder has no conflicting assignment or reservation and that the
+   backend reports capacity. A model being reachable or a previous successful check does not establish availability.
+   If the Coder is busy, reserved, or availability is unknown, do not submit there. Use a separately approved,
+   independently available route only for an unpinned assignment and when the human has not asked to avoid delegation.
+   Otherwise report the blocker. Admin MUST NOT substitute a GPT roster Coder.
+4. Submit one bounded assignment only after a ready result for the same project, backend and checkout. Admission must
+   recheck the reservation and capacity, since readiness does not reserve a slot. Wait for the terminal result and inspect
+   the existing job before any retry. Do not probe or retry a delegate the human has asked this session to avoid.
+   Admin MUST NOT edit the same assigned files while Coder is working.
 5. Admin MUST inspect the returned work and evidence. For a proposal-only route, Admin applies accepted code to the
    visible checkout and inspects the resulting diff. Testing, independent review, UI acceptance, and delivery remain
    separate gates. A failed or missing result blocks progression.
