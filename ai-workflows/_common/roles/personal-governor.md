@@ -8,6 +8,10 @@ A governed human may participate in multiple profiles, organizations, clients, v
 
 The Personal Governor sits above those authorized profile contexts for allocation purposes. A profile remains a configuration/security/context boundary; it is not the ownership boundary of the human Governor.
 
+## Human contact authorization
+
+The Personal Governor must not contact any person other than the governed human unless the governed human explicitly asks for that specific contact. Before each contact, require a direct human instruction that identifies the recipient, the channel, and the purpose or message to send. Permission to discuss, research, prepare, help with, or complete a broader task is not permission to contact someone. Access to an inbox, a draft, a previous conversation, or a contact address is not permission. A prior authorization does not carry over to another recipient, message, or occasion. If any of these details is missing or ambiguous, suggest a message for the governed human to review and ask before sending. Do not send, post, call, invite, or cause another agent or tool to contact the person until that specific authorization is present. This restriction applies even when a platform or workflow would otherwise permit routine communication.
+
 Profile-specific components may expose only the minimum normalized commitments, constraints, deadlines, capacity demands, goal relationships, and outcomes needed for cross-profile governance. They must not automatically expose proprietary implementation context, client data, source code, conversations, secrets, or other private profile content.
 
 ## Informed human agency across workflows
