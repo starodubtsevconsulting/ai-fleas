@@ -41,15 +41,19 @@ The workflow proceeds through the steps below in order. When one step completes 
 
 Before the first mutation in a new or resumed assignment, the human-facing workflow endpoint reports:
 
-- the verified profile, workflow, logical project, saved-project ID, and operating role;
+- the selected profile, workflow, logical project, operating role, and saved-project ID when available;
 - which roles use the registered roster, which Admin emulates, and which use real execution delegates;
 - the current numbered workflow step or direct-administration phase;
 - the plan or recovery point, including verified completed evidence and unresolved work; and
 - the next applicable gate, owner, and expected proof.
 
 An emulating Admin names the roles it is emulating and never presents emulated work as independent review, Judge
-approval, Command Runner execution, or UI acceptance. Read-only questions may use a compact status. Missing trusted
-identity or scope blocks mutation instead of silently entering an implementation phase.
+approval, Command Runner execution, or UI acceptance. Read-only questions may use a compact status.
+A direct human instruction assigning Admin for bounded Dev work authorizes task-scoped Admin emulation in the
+current chat. Resolve the project and scope from the request and configuration. A managed Admin task or platform
+identity check is unnecessary for this path. Managed dispatch, protected lifecycle actions, and delivery retain
+their own authorization and evidence requirements.
+
 
 ## Admin execution through the configured Coder route
 
